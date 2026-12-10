@@ -112,14 +112,22 @@
     <input id="name" placeholder="お名前">
     <button onclick="aisatsu()">挨拶する</button>
     <p id="aisatsu-text"></p>
-    
+
+    <h2>メニュー一覧</h2>
+    <ul id="menu-list"></ul>    
     <h2>NEWS</h2>
     <p>2026.11.07 ホームページを公開しました。 メニューと店舗情報載せています。</p>
    </body>
 
    <script>
    let count = 0;
-   let menu = ['ブレンドコーヒー￥500','カフェラテ￥600','自家焙煎スペシャリティーコーヒー￥700','手作りチーズケーキ￥550','本日の焼き菓子￥400'];
+   let menu = ['ブレンドコーヒー￥500','カフェラテ￥600','自家焙煎スペシャリティコーヒー￥700','手作りチーズケーキ￥550','本日の焼き菓子￥400'];
+   let list = document.getElementById('menu-list');
+   for (let i = 0; i <menu.length; i++) {
+     let li = document.createElement('li');
+     li.textContent = menu[i];
+     list.appendChild(li);
+   }
    function osusume() {
     count++;
     document.getElementById('count-text') .textContent ='押した回数：'+ count + '回';
