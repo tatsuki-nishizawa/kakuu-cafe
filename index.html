@@ -118,7 +118,10 @@
    function osusume() {
     count++;
     document.getElementById('count-text') .textContent ='押した回数：'+ count + '回';
-    alent("本日のおすすめは、手作りチーズケーキ￥550です(押した回数:"+　count　+"回)");
+    alert("本日のおすすめは、手作りチーズケーキ￥550です(押した回数:"+　count　+"回)");
+    if (count >= 10) {
+        document.getElementById('count-text').textContent = '押した回数：'　+ count + '回。すごい、10回突破！';
+    }
    }
     </script>
     <footer>
