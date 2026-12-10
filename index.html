@@ -115,12 +115,14 @@
 
    <script>
    let count = 0;
+   let menu = ['ブレンドコーヒー￥500','カフェラテ￥600','自家焙煎スペシャリティーコーヒー￥700','手作りチーズケーキ￥550','本日の焼き菓子￥400'];
    function osusume() {
     count++;
     document.getElementById('count-text') .textContent ='押した回数：'+ count + '回';
-    alert("本日のおすすめは、手作りチーズケーキ￥550です(押した回数:"+　count　+"回)");
+    let i = Math.floor(Math.random()*menu.length);
+    alert('本日のおすすめは、' + menu[i] + 'です（押した回数：' + count + '回）');
     if (count >= 10) {
-        document.getElementById('count-text').textContent = '押した回数：'　+ count + '回。すごい、10回突破！';
+        document.getElementById('count-text').textContent = '押した回数：'+ count + '回。すごい、10回突破！';
     }
    }
     </script>
