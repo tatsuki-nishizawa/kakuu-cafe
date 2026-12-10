@@ -131,8 +131,13 @@
    }
    function aisatsu() {
     let name = document.getElementById('name').value;
-    document.getElementById('aisatsu-text').textContent = name + 'さん、こんにちは！KAKUUCAFEへようこそ。';
+    if (name === '') {
+    document.getElementById('aisatsu-text').textContent = 'お名前をいれてね。';
+   } else { 
+    document.getElementById('aisatsu-text').textContent = name + 'さん、こんにちは！KAKU UCAFEへようこそ。';
    }
+}
+
     </script>
     <footer>
         <p>©2026 KAKUU CAFE</p>
