@@ -108,6 +108,10 @@
             <td>info@samplemail.com</td>
         </tr>
     </table>
+    <h2>ご挨拶</h2>
+    <input id="name" placeholder="お名前">
+    <button onclick="aisatsu()">挨拶する</button>
+    <p id="aisatsu-text"></p>
     
     <h2>NEWS</h2>
     <p>2026.11.07 ホームページを公開しました。 メニューと店舗情報載せています。</p>
@@ -124,6 +128,10 @@
     if (count >= 10) {
         document.getElementById('count-text').textContent = '押した回数：'+ count + '回。すごい、10回突破！';
     }
+   }
+   function aisatsu() {
+    let name = document.getElementById('name').value;
+    document.getElementById('aisatsu-text').textContent = name + 'さん、こんにちは！KAKUUCAFEへようこそ。';
    }
     </script>
     <footer>
