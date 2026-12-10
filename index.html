@@ -78,6 +78,7 @@
     </ul>
 
     <button onclick="osusume()">今日のおすすめを聞く</button>
+    <p id="count-text">押した回数:0回</p>
     <p>※価格はすべて税込みの値段です</p>
 
     <h2>SHOP INFO</h2>
@@ -113,12 +114,14 @@
    </body>
 
    <script>
-    function osusume() {
-        alert("本日のおすすめは、手作りチーズケーキ ￥550です");
-
-    }
-   </script>
-   <footer>
-    <p>©2026 KAKUU CAFE</p>
-   </footer>
-</html>
+   let count = 0;
+   function osusume() {
+    count++;
+    document.getElementById('count-text') .textContent ='押した回数：'+ count + '回';
+    alent("本日のおすすめは、手作りチーズケーキ￥550です(押した回数:"+　count　+"回)");
+   }
+    </script>
+    <footer>
+        <p>©2026 KAKUU CAFE</p>
+        </footer>
+        </html>
