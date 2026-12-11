@@ -68,6 +68,7 @@
     <p>実際の店舗では、ありませんのでご注意ください。</p>
 
     <h2>MENU</h2>
+
     <ul id="menu-list"></ul>
 
     <button onclick="osusume()">今日のおすすめを聞く</button>
@@ -112,18 +113,26 @@
 
    <script>
    let count = 0;
-   let menu = ['ブレンドコーヒー￥500','カフェラテ￥600','自家焙煎スペシャリティコーヒー￥700','手作りチーズケーキ￥550','本日の焼き菓子￥400'];
+   let menu = [ 
+     {name:'ブレンドコーヒー',price: 500 },
+     {name:'カフェラテ',price: 600 },
+     {name:'自家焙煎スペシャリティコーヒー',price: 700 },
+     {name:'手づくりチーズケーキ',price: 550 },
+     {name:'本日の焼き菓子',price: 400 },
+
+   ]
    let list = document.getElementById('menu-list');
    for (let i = 0; i <menu.length; i++) {
      let li = document.createElement('li');
-     li.textContent = menu[i];
+     li.textContent = menu[i].name + '￥' + menu[i].price;
      list.appendChild(li);
    }
    function osusume() {
     count++;
     document.getElementById('count-text') .textContent ='押した回数：'+ count + '回';
     let i = Math.floor(Math.random()*menu.length);
-    alert('本日のおすすめは、' + menu[i] + 'です（押した回数：' + count + '回）');
+    alert('本日のおすすめは、' + menu[i].name + '￥' + menu[i].price + 'です（押した回数:' + count + '回) ');
+
     if (count >= 10) {
         document.getElementById('count-text').textContent = '押した回数：'+ count + '回。すごい、10回突破！';
     }
