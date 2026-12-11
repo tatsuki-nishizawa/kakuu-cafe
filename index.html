@@ -77,6 +77,7 @@
     <p id="max-text"></p>
     <p id="cheap-text"></p>
     <ul id="cheap-list"></ul>
+    <p id="avg-text"></p>
     <p>※価格はすべて税込みの値段です</p>
 
     <h2>SHOP INFO</h2>
@@ -158,6 +159,8 @@
         cheapList.appendChild(li);
     }
     }
+    let avg = Math.round (total / menu.length);
+    document.getElementById('avg-text').textContent='平均価格は￥' + avg + 'です';
 
    function osusume() {
     count++;
