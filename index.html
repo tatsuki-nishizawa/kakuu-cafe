@@ -74,6 +74,7 @@
     <button onclick="osusume()">今日のおすすめを聞く</button>
     <p id="count-text">押した回数:0回</p>
     <p id="total-text"></p>
+    <p id="max-text"></p>
     <p>※価格はすべて税込みの値段です</p>
 
     <h2>SHOP INFO</h2>
@@ -132,7 +133,14 @@
         total += menu[i].price;
      }
      document.getElementById('total-text').textContent = '全部注文すると合計￥'　+ total + 'です';
+     let max =menu[0];
+     for (let i = 0; i <menu.length; i++) {
+        if (menu[i].price > max.price) {
+        max = menu[i];
+     }
    }
+   document.getElementById('max-text').textContent = '一番高いものは' + max.name + '￥' + max.price + 'です'; 
+}
    function osusume() {
     count++;
     document.getElementById('count-text') .textContent ='押した回数：'+ count + '回';
@@ -142,7 +150,7 @@
     if (count >= 10) {
         document.getElementById('count-text').textContent = '押した回数：'+ count + '回。すごい、10回突破！';
     }
-   }
+}
    function aisatsu() {
     let name = document.getElementById('name').value;
     if (name === '') {
@@ -156,4 +164,5 @@
     <footer>
         <p>©2026 KAKUU CAFE</p>
         </footer>
+        </body>
         </html>
