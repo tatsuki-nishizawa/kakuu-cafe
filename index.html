@@ -76,6 +76,7 @@
     <p id="total-text"></p>
     <p id="max-text"></p>
     <p id="cheap-text"></p>
+    <ul id="cheap-list"></ul>
     <p>※価格はすべて税込みの値段です</p>
 
     <h2>SHOP INFO</h2>
@@ -129,6 +130,7 @@
      let li = document.createElement('li');
      li.textContent = menu[i].name + '￥' + menu[i].price;
      list.appendChild(li);
+   }
      let total = 0;
      for (let i = 0; i < menu.length; i++) {
         total += menu[i].price;
@@ -148,7 +150,14 @@
     }
    }
    document.getElementById('cheap-text').textContent = '600円以下のメニューは' + cheap + '品です';
-}
+   let cheapList = document.getElementById('cheap-list');
+   for (let i = 0; i <menu.length; i++) {
+    if (menu[i].price <= 600) {
+        let li =document.createElement('li');
+        li.textContent = menu[i].name + '￥' +menu[i].price;
+        cheapList.appendChild(li);
+    }
+    }
 
    function osusume() {
     count++;
