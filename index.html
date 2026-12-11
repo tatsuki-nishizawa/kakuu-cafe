@@ -73,6 +73,7 @@
 
     <button onclick="osusume()">今日のおすすめを聞く</button>
     <p id="count-text">押した回数:0回</p>
+    <p id="total-text"></p>
     <p>※価格はすべて税込みの値段です</p>
 
     <h2>SHOP INFO</h2>
@@ -126,6 +127,11 @@
      let li = document.createElement('li');
      li.textContent = menu[i].name + '￥' + menu[i].price;
      list.appendChild(li);
+     let total = 0;
+     for (let i = 0; i < menu.length; i++) {
+        total += menu[i].price;
+     }
+     document.getElementById('total-text').textContent = '全部注文すると合計￥'　+ total + 'です';
    }
    function osusume() {
     count++;
