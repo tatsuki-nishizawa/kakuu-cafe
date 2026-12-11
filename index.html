@@ -75,6 +75,7 @@
     <p id="count-text">押した回数:0回</p>
     <p id="total-text"></p>
     <p id="max-text"></p>
+    <p id="cheap-text"></p>
     <p>※価格はすべて税込みの値段です</p>
 
     <h2>SHOP INFO</h2>
@@ -140,7 +141,15 @@
      }
    }
    document.getElementById('max-text').textContent = '一番高いものは' + max.name + '￥' + max.price + 'です'; 
+   let cheap = 0;
+   for (let i =0; i <menu.length; i++) {
+    if (menu[i].price <= 600 ) {
+        cheap++;
+    }
+   }
+   document.getElementById('cheap-text').textContent = '600円以下のメニューは' + cheap + '品です';
 }
+
    function osusume() {
     count++;
     document.getElementById('count-text') .textContent ='押した回数：'+ count + '回';
