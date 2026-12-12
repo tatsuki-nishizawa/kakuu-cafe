@@ -83,6 +83,7 @@
     <p id="min-text"></p>
     <p id="diff-text"></p>
     <p id="cheap-text"></p>
+    <p id="expensive-text"></p>
     <ul id="cheap-list"></ul>
     <p id="avg-text"></p>
     <p>※価格はすべて税込みの値段です</p>
@@ -175,6 +176,13 @@
         cheapList.appendChild(li);
     }
     }
+    let expensive = 0;
+    for (let i = 0; i <menu.length; i++) {
+        if (menu[i].price >= 600) {
+            expensive++;
+        }
+    }
+    document.getElementById('expensive-text').textContent = '600円以上のメニューは' + expensive + '品です';
     let avg = Math.round (total / menu.length);
     document.getElementById('avg-text').textContent='平均価格は￥' + avg + 'です';
 
