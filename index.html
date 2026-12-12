@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
     <head>
@@ -82,6 +81,7 @@
     <p id="total-text"></p>
     <p id="max-text"></p>
     <p id="min-text"></p>
+    <p id="diff-text"></p>
     <p id="cheap-text"></p>
     <ul id="cheap-list"></ul>
     <p id="avg-text"></p>
@@ -158,6 +158,8 @@
     }
    }
    document.getElementById('min-text').textContent = '一番安いものは'　+ min.name + '￥' + min.price + 'です';
+   let diff = max.price - min.price;
+   document.getElementById('diff-text').textContent = '一番高いものと一番安いものの差は￥'　+ diff + 'です';
    let cheap = 0;
    for (let i =0; i <menu.length; i++) {
     if (menu[i].price <= 600 ) {
