@@ -119,7 +119,12 @@
     <input id="name" placeholder="お名前">
     <button onclick="aisatsu()">挨拶する</button>
     <p id="aisatsu-text"></p>
-   
+
+    <h2>メニュー検索</h2>
+   <input id="search-name" placeholder="メニュー名">
+   <button onclick="searchMenu()">検索する</button>
+   <p id="search-text"></p>
+
     <h2>NEWS</h2>
     <p>2026.11.07 ホームページを公開しました。 メニューと店舗情報載せています。</p>
    </body>
@@ -203,8 +208,17 @@
    } else { 
     document.getElementById('aisatsu-text').textContent = name + 'さん、こんにちは！KAKU UCAFEへようこそ。';
    }
-}
-
+   }
+   function searchMenu() {
+    let word = document.getElementById('search-name').value;
+    let result = '見つかりませんでした';
+    for (let i = 0; i <menu.length; i++) {
+        if (menu[i].name === word) {
+            result = menu[i].name + '￥' + menu[i].price + 'です';
+        }
+    }
+    document.getElementById('search-text').textContent = result;
+   }
     </script>
     <footer>
         <p>©2026 KAKUU CAFE</p>
