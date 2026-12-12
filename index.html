@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
     <head>
@@ -80,6 +81,7 @@
     <p id="count-text">押した回数:0回</p>
     <p id="total-text"></p>
     <p id="max-text"></p>
+    <p id="min-text"></p>
     <p id="cheap-text"></p>
     <ul id="cheap-list"></ul>
     <p id="avg-text"></p>
@@ -149,6 +151,13 @@
      }
    }
    document.getElementById('max-text').textContent = '一番高いものは' + max.name + '￥' + max.price + 'です'; 
+   let min = menu[0];
+   for (let i = 0; i <menu.length; i++) {
+    if (menu[i].price < min.price) {
+        min = menu[i];
+    }
+   }
+   document.getElementById('min-text').textContent = '一番安いものは'　+ min.name + '￥' + min.price + 'です';
    let cheap = 0;
    for (let i =0; i <menu.length; i++) {
     if (menu[i].price <= 600 ) {
