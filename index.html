@@ -213,7 +213,7 @@
     let word = document.getElementById('search-name').value;
     let result = '見つかりませんでした';
     for (let i = 0; i <menu.length; i++) {
-        if (menu[i].name === word) {
+        if (menu[i].name.includes(word)) {
             result = menu[i].name + '￥' + menu[i].price + 'です';
         }
     }
