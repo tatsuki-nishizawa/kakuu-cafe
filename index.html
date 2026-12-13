@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
     <head>
@@ -86,6 +87,8 @@
     <p id="expensive-text"></p>
     <ul id="cheap-list"></ul>
     <p id="avg-text"></p>
+    <p>安い順</p>
+    <ul id="sorted-list"></ul>
     <p>※価格はすべて税込みの値段です</p>
 
     <h2>SHOP INFO</h2>
@@ -191,6 +194,17 @@
     let avg = Math.round (total / menu.length);
     document.getElementById('avg-text').textContent='平均価格は￥' + avg + 'です';
 
+    let sorted = [...menu].sort(function (a,b) {
+       return a.price - b.price;
+    });
+
+    let sortedList = document.getElementById('sorted-list');
+    for (let i = 0;i < sorted.length; i++) {
+        let li =document.createElement('li');
+        li.textContent = sorted[i].name + '￥' + sorted[i].price;
+        sortedList.appendChild(li);
+    }
+
    function osusume() {
     count++;
     document.getElementById('count-text') .textContent ='押した回数：'+ count + '回';
@@ -218,7 +232,8 @@
         }
     }
     document.getElementById('search-text').textContent = result;
-   }
+   
+   };
     </script>
     <footer>
         <p>©2026 KAKUU CAFE</p>
