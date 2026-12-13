@@ -121,6 +121,7 @@
     <p>注文する</p>
     <ul id="order-list"></ul>
     <p id="cart-text">合計￥0です</p>
+    <ul id="cart-list"></ul>
     <p>※価格はすべて税込みの値段です</p>
 
     <h2>SHOP INFO</h2>
@@ -239,6 +240,9 @@
     }
     function order(i) {
         cartTotal += menu[i].price;
+        let li = document.createElement('li');
+        li.textContent = menu[i].name + '￥'　+menu[i].price;
+        document.getElementById('cart-list').appendChild(li);
         document.getElementById('cart-text').textContent = '合計￥' + cartTotal + 'です';
     }
 
