@@ -122,6 +122,7 @@
     <ul id="order-list"></ul>
     <ul id="cart-list"></ul>
     <p id="cart-text">合計￥0です</p>
+    <button onclick="resetCart()">リセット</button>
     <p>※価格はすべて税込みの値段です</p>
 
     <h2>SHOP INFO</h2>
@@ -244,6 +245,12 @@
         li.textContent = menu[i].name + '￥'　+menu[i].price;
         document.getElementById('cart-list').appendChild(li);
         document.getElementById('cart-text').textContent = '合計￥' + cartTotal + 'です';
+    }
+
+    function resetCart() {
+        cartTotal = 0;
+        document.getElementById('cart-list').innerHTML = '';
+        document.getElementById('cart-text').textContent = '合計￥０です';
     }
 
     let avg = Math.round(total / menu.length);
