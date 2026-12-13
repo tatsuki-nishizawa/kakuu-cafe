@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
     <head>
@@ -89,6 +88,8 @@
     <p id="avg-text"></p>
     <p>安い順</p>
     <ul id="sorted-list"></ul>
+    <p>600円以上のメニュー</p>
+    <ul id ="expencive-list"></ul>
     <p>※価格はすべて税込みの値段です</p>
 
     <h2>SHOP INFO</h2>
@@ -203,6 +204,15 @@
         let li =document.createElement('li');
         li.textContent = sorted[i].name + '￥' + sorted[i].price;
         sortedList.appendChild(li);
+    }
+
+    let expenciveList = document.getElementById('expencive-list');
+    for (let i = 0; i <menu.length; i++) {
+        if (menu[i].price >= 600) {
+            let li = document.createElement('li');
+            li.textContent = menu[i].name + '￥' + menu[i].price;
+            expenciveList.appendChild(li);
+        }
     }
 
    function osusume() {
